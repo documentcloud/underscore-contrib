@@ -167,6 +167,8 @@ $(document).ready(function() {
     assert.equal(_.isNumeric(new Date(2009,1,1)), false, "should identify Date object");
     assert.equal(_.isNumeric({}), false, "should identify Empty object");
     assert.equal(_.isNumeric(function(){}), false, "should identify Instance of a function");
+    assert.equal(_.isNumeric([1]), false, "should identify an array of one integer");
+    assert.equal(_.isNumeric([1.1]), false, "should identify an array of one float");
   });
 
   QUnit.test("isInteger and isFloat", function(assert) {
@@ -199,7 +201,9 @@ $(document).ready(function() {
       {value: undefined, message: "should identify undefined"},
       {value: NaN, message: "should identify NaN"},
       {value: null, message: "should identify null"},
-      {value: Infinity, message: "should identify Infinity"}
+      {value: Infinity, message: "should identify Infinity"},
+      {value: [1], message: "should identify an array of one integer"},
+      {value: [1.1], message: "should identify an array of one float"}
     ];
 
     var testMultiple = function(cases, fn, result){
