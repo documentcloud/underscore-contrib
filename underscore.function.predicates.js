@@ -47,6 +47,9 @@ _.mixin({
   // It can be a String containing a numeric value, exponential notation, or a Number object
   // See here for more discussion: http://stackoverflow.com/questions/18082/validate-numbers-in-javascript-isnumeric/1830844#1830844
   isNumeric: function(n) {
+    // A one-element array stringifies to its element, so parseFloat([1])
+    // and isFinite([1]) both succeed. An array is not a number.
+    if (Array.isArray(n)) return false;
     return !isNaN(parseFloat(n)) && isFinite(n);
   },
 
